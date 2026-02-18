@@ -1,0 +1,212 @@
+ * {
+    box-sizing: border-box;
+    font-family: "Anton", sans-serif;
+    
+  }
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #111;
+    color: #eee;
+  }
+  h1 {
+    text-align: center;
+    margin: 20px 0;
+  font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 2px;
+    font-size: 2.3rem;
+  }
+
+  /* Container for gallery and filters */
+  .gallery-container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 15px 40px;
+  }
+
+  /* Filter buttons */
+  .filters {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .filters button {
+    background: #222;
+    border: none;
+    color: #eee;
+    padding: 10px 15px;
+    margin: 0 5px 10px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+  }
+  .filters button.active,
+  .filters button:hover {
+    background: #8e44ad;
+    color: white;
+  }
+
+  /* Gallery grid */
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
+    gap: 10px;
+  }
+  .gallery-item {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    border-radius: 6px;
+  }
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.4s ease, filter 0.4s ease;
+    filter: grayscale(20%);
+  }
+  .gallery-item:hover img {
+    transform: scale(1.1);
+    filter: grayscale(0%) brightness(1.1);
+  }
+
+  /* Category badge */
+  .category-badge {
+    position: absolute;
+    bottom: 6px;
+    right: 6px;
+    background: rgba(0,0,0,0.6);
+    color: #fff;
+    padding: 3px 7px;
+    font-size: 12px;
+    border-radius: 3px;
+    user-select: none;
+  }
+
+  /* Lightbox styles */
+  #lightbox {
+    display: none;  
+    position: fixed;
+    z-index: 9999;
+    top: 0; left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0,0,0,0.9);
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+  }
+  #lightbox.active {
+    display: flex;
+  }
+  #lightbox img {
+    max-width: 90vw;
+    max-height: 80vh;
+    border-radius: 8px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.7);
+    transition: filter 0.3s ease;
+  }
+
+  /* Lightbox navigation */
+  .lightbox-nav {
+    margin-top: 15px;
+    display: flex;
+    gap: 15px;
+  }
+  .lightbox-nav button {
+    background: #d68910;
+    border: none;
+    color: white;
+    padding: 8px 15px;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .lightbox-nav button:hover {
+    background: #3a7ad9;
+  }
+
+  /* Close button */
+  #lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    font-size: 28px;
+    color: white;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    user-select: none;
+  }
+  #lightbox-close:hover {
+    color: #5cb3ed;
+  }
+
+  /* Responsive tweaks */
+  @media (max-width: 600px) {
+    .gallery {
+      grid-template-columns: repeat(auto-fit,minmax(100px,1fr));
+    }
+    .lightbox-nav button {
+      padding: 6px 10px;
+      font-size: 14px;
+    }
+  }
+
+  footer {
+  background-color: #111;
+  color: #ccc;
+  padding: 20px 15px;
+  font-size: 14px;
+  text-align: center;
+  user-select: none;
+  border-top: 1px solid #333;
+}
+
+.footer-wrapper {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+footer p {
+  margin: 0;
+  flex: 1 1 200px;
+  color: #888;
+}
+
+.footer-nav {
+  flex: 1 1 300px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.footer-nav a {
+  color: #5c9ded;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.footer-nav a:hover,
+.footer-nav a:focus {
+  color: #2c72d9;
+  outline: none;
+}
+
+@media (max-width: 600px) {
+  .footer-wrapper {
+    flex-direction: column;
+    gap: 15px;
+  }
+  .footer-nav {
+    justify-content: center;
+  }
+}
